@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b1730" />
+<meta name="description" content="BEPVERSE: media belajar interaktif Break-Even Point dengan ruang usaha kedai kopi 3D yang berjalan langsung di browser." />
+<title>BEPVERSE — Laboratorium Bisnis 3D</title>
+<style>
+:root{--navy:#0b1730;--navy2:#142748;--blue:#2463eb;--sky:#eaf2ff;--gold:#e8b75a;--ink:#18243b;--muted:#69758b;--line:#e3e9f2;--paper:#f4f7fc;--white:#fff;--green:#12865c;--red:#c44d4d;--shadow:0 18px 48px rgba(23,43,77,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app-shell{max-width:1440px;margin:auto;min-height:100vh;background:var(--paper)}
+.topbar{height:76px;background:rgba(11,23,48,.97);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,58px);position:sticky;top:0;z-index:50;box-shadow:0 6px 28px rgba(5,17,38,.18)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#f1c66e,#b88732);display:grid;place-items:center;color:#18253e;font-weight:900;font-size:19px;box-shadow:inset 0 1px 2px #fff8}.brand-name{font-size:16px;font-weight:850;letter-spacing:.13em}.brand-sub{font-size:10px;color:#9fb1cb;letter-spacing:.16em;margin-top:3px}.top-meta{display:flex;align-items:center;gap:12px;color:#d7e0ef;font-size:12px}.timer-chip,.progress-chip{border:1px solid #314563;border-radius:99px;padding:8px 12px;display:flex;align-items:center;gap:7px}.timer-dot{width:7px;height:7px;background:#75d6a8;border-radius:50%;box-shadow:0 0 0 4px #75d6a822}
+.navbar{display:flex;gap:7px;padding:13px clamp(18px,4vw,58px);background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:76px;z-index:40}.nav-btn{white-space:nowrap;border:0;border-radius:11px;padding:10px 15px;background:transparent;color:#68758a;font-size:13px;font-weight:750;transition:.18s}.nav-btn:hover{background:#f1f5fb;color:var(--navy)}.nav-btn.active{background:var(--sky);color:#1c56c7}.nav-num{display:inline-grid;place-items:center;margin-right:7px;width:21px;height:21px;border-radius:7px;background:#e9edf4;color:#65738a;font-size:11px}.nav-btn.active .nav-num{background:#d5e4ff;color:#1c56c7}
+main{padding:30px clamp(18px,4vw,58px) 58px}.page{display:none;animation:fade .28s ease}.page.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}.hero{background:radial-gradient(circle at 82% 18%,#28508a 0,#172d52 28%,#0b1730 67%);color:white;border-radius:25px;padding:clamp(25px,5vw,58px);position:relative;overflow:hidden;min-height:330px;display:flex;align-items:center;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff18;border-radius:50%;right:7%;top:-110px;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff05}.hero-copy{max-width:690px;position:relative;z-index:2}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#edc574;font-weight:850;margin-bottom:16px}.hero h1{font-size:clamp(35px,5vw,59px);line-height:1.04;letter-spacing:-.045em;margin:0 0 17px}.hero h1 span{color:#f0c875}.hero p{color:#cbd7ea;line-height:1.7;max-width:620px;margin:0 0 25px;font-size:15px}.hero-visual{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:280px;height:220px;z-index:1;opacity:.96}.orb{position:absolute;border-radius:50%;filter:drop-shadow(0 15px 25px #0006)}.orb.main{width:155px;height:155px;right:48px;top:28px;background:radial-gradient(circle at 32% 25%,#fff4c9,#dba94f 45%,#8c5a1d 100%);box-shadow:inset -19px -19px 28px #56371366,inset 10px 12px 16px #fff8}.orb.small{width:65px;height:65px;right:8px;top:4px;background:radial-gradient(circle at 30% 25%,#a5c8ff,#3b75d7 55%,#132c58)}.orb.base{width:235px;height:38px;right:10px;bottom:8px;border-radius:50%;background:linear-gradient(90deg,#284b7e,#5d83b7,#1d3c69);transform:rotate(-9deg);box-shadow:0 18px 25px #0005}.hero-actions{display:flex;gap:11px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:13px;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(135deg,#f1c66d,#dba849);color:#17233b;box-shadow:0 8px 20px #d5a14332}.btn-secondary{background:#ffffff12;color:white;border:1px solid #ffffff38}.btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 18px #2463eb24}.btn-outline{border:1px solid #d7e0ed;background:#fff;color:#31517f}.btn-quiet{background:#f0f4fa;color:#466080}.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}.hero-foot{font-size:11px;color:#96a9c4;margin-top:17px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:29px 0 16px}.section-kicker{color:#3f68a9;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:900}.section-head h2{font-size:22px;margin:5px 0 0;letter-spacing:-.03em}.subtle{font-size:12px;color:var(--muted);line-height:1.6}.path-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.path-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;min-height:168px;box-shadow:0 5px 16px #152d5010;position:relative}.path-card .step{font-size:11px;color:#3865a7;font-weight:900;letter-spacing:.1em}.path-card .mins{position:absolute;right:15px;top:15px;background:#f5f7fb;border-radius:99px;padding:5px 8px;font-size:10px;color:#6f7a8b;font-weight:800}.path-card h3{font-size:14px;margin:18px 0 7px}.path-card p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}.path-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#eaf1ff;color:#2860c3;font-size:18px}.path-card:nth-child(2) .path-icon{background:#fff2d9;color:#a56a12}.path-card:nth-child(3) .path-icon{background:#e2f5ed;color:#17815a}.path-card:nth-child(4) .path-icon{background:#f0eaff;color:#7952c5}.path-card:nth-child(5) .path-icon{background:#ffeded;color:#b84d4d}
+.info-band{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:16px}.info-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px}.info-card h3{margin:0 0 12px;font-size:14px}.objective-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.objective{font-size:12px;color:#50617a;display:flex;align-items:flex-start;gap:9px;line-height:1.5}.check{width:18px;height:18px;flex:0 0 18px;border-radius:6px;background:#e7f5ef;color:#17815a;display:grid;place-items:center;font-size:11px;font-weight:900}.formula-chip{background:#f4f7fc;border:1px dashed #cbd7e8;border-radius:12px;padding:13px 14px;color:#1c3b66;font-size:13px;font-weight:800;line-height:1.75}.note{font-size:11px;color:#758197;line-height:1.6;margin-top:9px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 25px #18335a0a;overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-title{font-size:14px;font-weight:850}.panel-sub{font-size:11px;color:var(--muted);margin-top:4px}.pill{background:#eef4ff;color:#2c5fb0;font-size:10px;padding:6px 9px;border-radius:99px;font-weight:850;white-space:nowrap}.scene-wrap{height:450px;position:relative;background:linear-gradient(160deg,#0d1a33,#162b4c);overflow:hidden}.scene-wrap canvas{display:block;width:100%;height:100%;outline:none}.scene-hud{position:absolute;left:16px;top:14px;display:flex;gap:7px;pointer-events:none}.hud-chip{padding:7px 9px;border:1px solid #ffffff25;border-radius:8px;background:#0b1730a8;color:#dce7f7;font-size:10px;backdrop-filter:blur(8px)}.scene-help{position:absolute;bottom:13px;left:16px;color:#d5e1f2;background:#09152cbd;border:1px solid #ffffff26;border-radius:9px;padding:8px 11px;font-size:10px;pointer-events:none}.vr-holder{position:absolute;right:14px;top:12px}.vr-holder button{background:#f0c875!important;color:#17233b!important;border:0!important;border-radius:9px!important;padding:9px 12px!important;font-weight:900!important;font-size:11px!important}.hotspot-card{padding:19px}.hotspot-card h3{font-size:15px;margin:0 0 7px}.hotspot-card p{font-size:12px;line-height:1.65;color:#61718a;margin:0}.hotspot-list{display:grid;gap:9px;margin-top:14px}.hotspot-item{display:flex;gap:10px;align-items:center;background:#f6f8fc;border:1px solid #edf1f6;border-radius:11px;padding:10px}.hotspot-icon{width:31px;height:31px;background:white;border:1px solid #e2e8f1;border-radius:9px;display:grid;place-items:center}.hotspot-item b{display:block;font-size:11px}.hotspot-item small{display:block;color:#7b879a;font-size:10px;margin-top:3px}.scene-bottom{display:flex;justify-content:space-between;align-items:center;padding:12px 17px;border-top:1px solid var(--line);font-size:11px;color:#66758d}.mini-controls{display:flex;gap:7px;flex-wrap:wrap}
+.sim-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.control-panel{padding:19px}.control-row{margin:17px 0 19px}.control-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:800;margin-bottom:9px}.control-label output{color:#245bc4;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:#2865d7}.range-ends{display:flex;justify-content:space-between;color:#93a0b3;font-size:9px;margin-top:4px}.select-row{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid #d9e2ee;background:#fff;color:#51627a;border-radius:10px;padding:8px 11px;font-size:11px;font-weight:800}.choice.selected{background:#eaf2ff;border-color:#a9c6f7;color:#225bc2}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:17px}.metric{border:1px solid #e8edf4;border-radius:13px;padding:14px;background:#fff}.metric small{color:#77849a;font-size:10px;font-weight:750}.metric strong{display:block;font-size:22px;margin-top:6px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.metric em{font-style:normal;font-size:10px;color:#8692a4}.metric.emphasis{background:#edf4ff;border-color:#d8e6ff}.metric.emphasis strong{color:#205bc6}.metric.good{background:#eaf7f1;border-color:#d4eee2}.metric.good strong{color:#12865c}.metric.bad{background:#fff0f0;border-color:#f6dddd}.metric.bad strong{color:#bd4848}.canvas-chart{padding:9px 14px 14px}.canvas-chart canvas{width:100%;height:220px;display:block}.insight{margin:0 17px 17px;border-radius:12px;background:#f6f8fc;padding:13px 14px;color:#566880;font-size:11px;line-height:1.6}.insight b{color:#263d5f}.formula-line{padding:12px 15px;background:#f5f7fb;border-top:1px solid #edf1f6;font-size:11px;color:#536781;line-height:1.75}.formula-line code{color:#1f58bc;font-weight:850;background:#eaf1ff;padding:2px 5px;border-radius:5px}
+.gen-layout{display:grid;grid-template-columns:minmax(270px,.75fr) minmax(0,1.25fr);gap:16px}.gen-controls{padding:20px}.gen-output{padding:20px;min-height:290px}.field-label{font-size:11px;font-weight:850;display:block;margin:14px 0 7px;color:#495c78}.text-input,.select-input{width:100%;padding:11px 12px;border:1px solid #dbe3ef;border-radius:10px;background:#fff;color:#243a5d;outline:none;font-size:12px}.text-input:focus,.select-input:focus{border-color:#6d9bec;box-shadow:0 0 0 3px #2364df18}.helper{font-size:10px;color:#8490a2;line-height:1.55;margin-top:7px}.status{display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:10px;background:#f2f6fd;font-size:10px;color:#526782;line-height:1.5;margin-top:14px}.status-dot{width:7px;height:7px;background:#d39b38;border-radius:50%;flex:0 0 7px}.status.connected .status-dot{background:#1aa06d}.generated-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#2a62c5}.scenario-title{font-size:18px;line-height:1.35;margin:7px 0 9px}.scenario-desc{font-size:12px;line-height:1.7;color:#61718a}.scenario-data{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.data-pill{background:#f1f5fb;border:1px solid #e6edf6;border-radius:9px;padding:8px 10px;font-size:10px;color:#64738a}.data-pill b{color:#1b3d6c;display:block;font-size:12px;margin-top:3px}.question-box{border-top:1px solid #e8edf4;margin-top:16px;padding-top:16px}.question-box h4{font-size:13px;margin:0 0 11px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer-btn{text-align:left;border:1px solid #dce4ef;border-radius:10px;padding:10px 12px;background:#fff;color:#4e6079;font-size:11px;line-height:1.45}.answer-btn:hover{border-color:#8db1ef;background:#f6f9ff}.answer-btn.correct{border-color:#6ac59c;background:#eaf8f1;color:#11744f}.answer-btn.incorrect{border-color:#e4a1a1;background:#fff0f0;color:#a53c3c}.feedback{margin-top:10px;padding:11px 12px;border-radius:10px;font-size:11px;line-height:1.6;background:#f3f6fb;color:#53657d}.feedback.good{background:#eaf8f1;color:#176b4e}.feedback.nope{background:#fff2f1;color:#a14747}
+.quiz-shell{max-width:850px;margin:0 auto}.quiz-intro{background:#0f2141;color:#fff;border-radius:19px;padding:23px 26px;margin-bottom:15px;display:flex;justify-content:space-between;gap:20px;align-items:center}.quiz-intro h2{margin:0 0 6px;font-size:20px}.quiz-intro p{margin:0;color:#b7c6dd;font-size:11px;line-height:1.6}.quiz-card{padding:23px}.quiz-top{display:flex;justify-content:space-between;color:#75839a;font-size:10px;font-weight:850}.quiz-question{font-size:19px;line-height:1.45;margin:18px 0;color:#243956}.quiz-options{display:grid;gap:9px}.quiz-option{border:1px solid #dfe6f0;background:#fff;border-radius:12px;padding:13px;text-align:left;font-size:12px;color:#4f6079}.quiz-option:hover{border-color:#90b3ef;background:#f7faff}.quiz-option.selected{border-color:#74a0ed;background:#edf4ff;color:#2059b8}.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}.result-card{padding:25px;text-align:center}.score-ring{width:114px;height:114px;border-radius:50%;border:9px solid #e6efff;background:#f7faff;display:grid;place-items:center;margin:0 auto 15px;color:#215cc2}.score-ring strong{font-size:26px}.result-card h3{font-size:20px;margin:0 0 6px}.result-card p{font-size:12px;color:#697992;line-height:1.65}.rubric{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.rubric div{background:#f5f8fc;border-radius:11px;padding:12px}.rubric b{display:block;font-size:11px}.rubric small{font-size:10px;color:#78869a}
+.completion{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin-top:17px}.completion strong{font-size:12px}.completion small{display:block;color:#8591a3;font-size:10px;margin-top:3px}.progress-track{width:min(220px,30vw);height:8px;background:#eaf0f8;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2870e8,#5dbba0);border-radius:99px;transition:width .3s}.toast{position:fixed;right:22px;bottom:22px;z-index:100;background:#102344;color:#fff;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.footer{text-align:center;color:#9aa5b5;font-size:10px;padding:22px}.disclaimer{margin-top:14px;background:#fff8e9;border:1px solid #f3e2bd;padding:11px 13px;border-radius:10px;color:#80622d;font-size:10px;line-height:1.6}
+@media(max-width:1050px){.path-grid{grid-template-columns:repeat(3,1fr)}.hero-visual{right:2%;opacity:.45}.workspace{grid-template-columns:1fr}.sim-layout{grid-template-columns:1fr}.gen-layout{grid-template-columns:1fr}.scene-wrap{height:400px}}
+@media(max-width:680px){.topbar{height:65px}.navbar{top:65px}.brand-sub{display:none}.top-meta{font-size:10px}.progress-chip{display:none}main{padding-top:18px}.hero{min-height:350px;padding:26px 22px}.hero-visual{transform:translateY(-25%) scale(.75);right:-8%;opacity:.28}.hero h1{font-size:39px}.path-grid{grid-template-columns:1fr 1fr}.path-card{min-height:155px;padding:14px}.path-card h3{font-size:12px}.info-band{grid-template-columns:1fr}.objective-list{grid-template-columns:1fr}.scene-wrap{height:340px}.scene-bottom{align-items:flex-start;flex-direction:column;gap:8px}.metric-grid{padding:12px}.metric strong{font-size:19px}.answers{grid-template-columns:1fr}.quiz-intro{align-items:flex-start;flex-direction:column}.rubric{grid-template-columns:1fr}.completion{align-items:flex-start;flex-direction:column}.progress-track{width:100%}}
+
+/* Self-contained CSS 3D room: deliberately independent from WebGL/CDN imports. */
+.scene-wrap{height:450px;position:relative;background:radial-gradient(ellipse at 48% 38%,#27486d 0%,#142a49 52%,#0a162b 100%);overflow:hidden;isolation:isolate;perspective:1100px;perspective-origin:50% 45%;}
+.scene-wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 20%,#6ea1d011 50%,transparent 78%),radial-gradient(circle at 50% 95%,#86a8ce22,transparent 38%);pointer-events:none;z-index:0}
+.bep3d-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;z-index:1}.bep3d-stage:active{cursor:grabbing}
+.bep3d-illustration{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;transform-origin:50% 52%;transform:perspective(1100px) rotateY(var(--turn,0deg)) rotateX(var(--tilt,0deg)) scale(var(--zoom,1));transition:transform .12s ease-out;} .bep3d-illustration .svg-hotspot{cursor:pointer;outline:none;transition:filter .15s ease;} .bep3d-illustration .svg-hotspot:hover,.bep3d-illustration .svg-hotspot:focus,.bep3d-illustration .svg-hotspot.selected{filter:drop-shadow(0 0 8px #ffdb8b) brightness(1.18);}
+.model-object{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:translate3d(var(--x,0px),var(--y,0px),var(--z,0px));}
+.box-object{width:0;height:0;cursor:pointer;}
+.box-face{position:absolute;left:0;top:0;backface-visibility:visible;border:1px solid #09142636;box-shadow:inset 0 0 16px #ffffff0a;}
+.box-face.front{width:var(--w);height:var(--h);background:linear-gradient(145deg,var(--left),var(--front) 70%);transform:translate(-50%,-50%) translateZ(calc(var(--d)/2));}
+.box-face.back{width:var(--w);height:var(--h);background:var(--right);transform:translate(-50%,-50%) rotateY(180deg) translateZ(calc(var(--d)/2));}
+.box-face.right{width:var(--d);height:var(--h);background:linear-gradient(150deg,var(--right),#071326);transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--w)/2));}
+.box-face.left{width:var(--d);height:var(--h);background:var(--left);transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--w)/2));}
+.box-face.top{width:var(--w);height:var(--d);background:linear-gradient(145deg,var(--top),var(--left));transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--h)/2));}
+.box-face.bottom{width:var(--w);height:var(--d);background:var(--bottom);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--h)/2));}
+.box-object[data-info-title]:hover .box-face,.box-object[data-info-title]:focus .box-face{filter:brightness(1.22);outline:none;}
+.model-object[data-info-title]{cursor:pointer;transition:filter .15s ease}.model-object.selected{filter:drop-shadow(0 0 10px #ffdc88)!important}
+.model-object[data-info-title]:hover{filter:brightness(1.15) drop-shadow(0 0 7px #f1c66d88)}
+.round-object{width:var(--w);height:var(--h);border-radius:10px 10px 17px 17px;background:linear-gradient(90deg,#0004,transparent 25%,#fff5 48%,#0003 100%),var(--body);box-shadow:inset 0 -8px 12px #0003,0 8px 13px #0004;transform:translate3d(var(--x),var(--y),var(--z)) rotateX(-7deg);}
+.round-object:before{content:"";position:absolute;left:-1px;right:-1px;top:-9px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#f7f2e7 0 47%,#c3b9a7 72%,#766b5d 100%);border:2px solid #ffffff70;}
+.ingredient{border-radius:7px 7px 12px 12px}.ingredient:before{background:linear-gradient(90deg,#dce8f4,#fff 50%,#b9c9d7);height:13px;top:-6px}.ingredient:after{content:"";position:absolute;top:18px;left:5px;right:5px;height:22px;border-radius:3px;background:#ffffff55;border-top:3px solid #ffffff80}
+.coffee-cup{border-radius:7px 7px 15px 15px;background:linear-gradient(90deg,#aba698,#fff 38%,#d8d3c7 80%,#8e887d);}
+.coffee-cup:before{background:radial-gradient(ellipse,#4c2819 0 52%,#d7d0c2 56% 70%,#f9f7ef 73%);height:15px;top:-7px}
+.coffee-cup:after{content:"";position:absolute;width:20px;height:28px;border:6px solid #e8e5dd;border-left:0;border-radius:0 18px 18px 0;right:-15px;top:19px;}
+.cup-coffee{position:absolute;left:0;top:0;width:43px;height:10px;border-radius:50%;background:radial-gradient(ellipse,#4a2316,#9b6136);transform:translate3d(var(--x),var(--y),var(--z)) translateY(-7px) translateZ(8px);pointer-events:none}
+.pastry-object{width:58px;height:32px;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#f7ce7c,#b97532 65%,#72401f);box-shadow:0 9px 12px #0006, inset 0 -7px 7px #6d371f66;transform:translate3d(var(--x),var(--y),var(--z)) rotateX(12deg);}
+.pastry-object:after{content:"";position:absolute;left:15px;right:15px;top:8px;height:9px;border-radius:50%;background:#75421f;box-shadow:0 0 0 4px #dc9b4d;}
+.world-sign{position:absolute;left:0;top:0;transform:translate3d(var(--x),var(--y),var(--z)) rotateX(-58deg) rotateZ(35deg);padding:9px 20px;border:2px solid #e9c577;border-radius:8px;background:linear-gradient(120deg,#08172c,#1d3454);color:#f6d994;font-weight:950;letter-spacing:3px;font-size:17px;white-space:nowrap;box-shadow:0 5px 12px #0008;text-shadow:0 2px 3px #000;}
+.world-tag{position:absolute;left:0;top:0;transform:translate3d(var(--x),var(--y),var(--z)) rotateX(-58deg) rotateZ(35deg);font-size:10px;letter-spacing:1px;font-weight:950;padding:7px 10px;border-radius:6px;white-space:nowrap;color:#fff;box-shadow:0 4px 10px #0006}.tag-fixed{background:#285f9f}.tag-variable{background:#b47a27}.tag-revenue{background:#16865e}
+.world-base-label{position:absolute;left:0;top:0;transform:translate3d(var(--x),var(--y),var(--z)) rotateX(-58deg) rotateZ(35deg);font-size:10px;font-weight:950;color:white;text-shadow:0 2px 4px #000;}
+.stool{width:0;height:0}.stool i{position:absolute;width:12px;height:92px;left:-6px;top:-42px;border-radius:8px;background:linear-gradient(90deg,#35485e,#91a5b7,#283b51);transform:translateZ(-13px)}.stool b{position:absolute;width:82px;height:18px;left:-41px;top:-94px;border-radius:50%;background:linear-gradient(120deg,#d0a15d,#82542c);box-shadow:0 7px 8px #0005;transform:rotateX(90deg)}
+.scene-caption{position:absolute;right:15px;bottom:48px;z-index:3;max-width:235px;padding:10px 12px;border:1px solid #ffffff24;border-radius:11px;background:#07152bd9;color:#e7effb;backdrop-filter:blur(7px);pointer-events:none}.scene-caption b{display:block;font-size:11px;color:#f2cb7d;margin-bottom:4px}.scene-caption span{display:block;font-size:9px;line-height:1.45;color:#c4d2e6}
+.scene-tools{position:absolute;right:14px;top:58px;z-index:8;display:flex;gap:6px}.scene-tools button{width:31px;height:31px;border:1px solid #ffffff50;border-radius:8px;background:#0b1a32d9;color:white;font-size:20px;line-height:1}.scene-tools button:hover{background:#f0c875;color:#10203a}
+.scene-help{z-index:3;bottom:12px;left:14px;color:#d5e1f2;background:#09152cbd;border:1px solid #ffffff26;border-radius:9px;padding:7px 10px;font-size:9px;pointer-events:none}.scene-hud{z-index:4}.hotspot-list .hotspot-item{cursor:pointer}.hotspot-list .hotspot-item:hover{border-color:#9db9e9;background:#eef4ff}
+@media(max-width:1050px){.scene-wrap{height:400px}}
+@media(max-width:680px){.scene-wrap{height:340px}.scene-caption{right:8px;bottom:44px;max-width:155px;padding:7px 8px}.scene-caption span{font-size:8px}.scene-hud{left:8px;top:8px;gap:4px}.hud-chip{font-size:8px;padding:6px}.scene-tools{right:8px;top:47px}}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">B</div><div><div class="brand-name">BEPVERSE</div><div class="brand-sub">IMMERSIVE BUSINESS LEARNING LAB</div></div></div>
+  <div class="top-meta"><div class="timer-chip"><span class="timer-dot"></span><span>LEARNING PATH · 18 MENIT</span></div><div class="progress-chip">PROGRES <b id="topProgress">0%</b></div></div>
+</header>
+<nav class="navbar" aria-label="Navigasi pembelajaran">
+  <button class="nav-btn active" data-page="home"><span class="nav-num">01</span>Mulai</button>
+  <button class="nav-btn" data-page="studio"><span class="nav-num">02</span>Studio 3D / VR</button>
+  <button class="nav-btn" data-page="simulator"><span class="nav-num">03</span>Simulasi BEP</button>
+  <button class="nav-btn" data-page="genai"><span class="nav-num">04</span>Lab GenAI</button>
+  <button class="nav-btn" data-page="quiz"><span class="nav-num">05</span>Kuis & Hasil</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">MINI PROJECT · AR/VR + GENERATIVE AI</div>
+   <h1>Belajar bisnis.<br><span>Masuk ke dalamnya.</span></h1>
+   <p>Jelajahi ruang usaha 3D, atur keputusan harga dan biaya, lalu lihat bagaimana keputusan bisnis menentukan titik impas. Belajar Break-Even Point (BEP) melalui simulasi, bukan sekadar rumus.</p>
+   <div class="hero-actions"><button class="btn btn-primary" id="startLearning">Mulai pengalaman belajar&nbsp; →</button><button class="btn btn-secondary" id="goStudio">Jelajahi ruang 3D</button></div>
+   <div class="hero-foot">Dirancang untuk mahasiswa S1 Manajemen Bisnis Internasional · Durasi ±18 menit</div>
+  </div>
+  <div class="hero-visual" aria-hidden="true"><div class="orb base"></div><div class="orb main"></div><div class="orb small"></div></div>
+ </div>
+ <div class="section-head"><div><div class="section-kicker">Learning journey</div><h2>Perjalanan belajar 18 menit</h2></div><div class="subtle">Ikuti setiap tahap secara berurutan</div></div>
+ <div class="path-grid">
+  <article class="path-card"><div class="path-icon">◎</div><span class="mins">2 MENIT</span><div class="step">TAHAP 01</div><h3>Pahami Konsep</h3><p>Kenali biaya tetap, biaya variabel, harga jual, dan makna titik impas.</p></article>
+  <article class="path-card"><div class="path-icon">◈</div><span class="mins">4 MENIT</span><div class="step">TAHAP 02</div><h3>Eksplorasi 3D / VR</h3><p>Masuk ke ruang usaha dan amati komponen biaya serta pendapatan.</p></article>
+  <article class="path-card"><div class="path-icon">⌁</div><span class="mins">5 MENIT</span><div class="step">TAHAP 03</div><h3>Simulasi BEP</h3><p>Ubah keputusan bisnis dan amati dampaknya terhadap laba/rugi.</p></article>
+  <article class="path-card"><div class="path-icon">✳</div><span class="mins">4 MENIT</span><div class="step">TAHAP 04</div><h3>Latihan GenAI</h3><p>Buat variasi kasus baru dan selesaikan tantangan berbasis skenario.</p></article>
+  <article class="path-card"><div class="path-icon">✓</div><span class="mins">3 MENIT</span><div class="step">TAHAP 05</div><h3>Kuis & Refleksi</h3><p>Uji pemahaman dan baca rekomendasi belajar berdasarkan hasil.</p></article>
+ </div>
+ <div class="info-band">
+  <div class="info-card"><h3>Setelah menyelesaikan pengalaman ini, Anda mampu:</h3><div class="objective-list"><div class="objective"><span class="check">✓</span><span>Membedakan biaya tetap dan biaya variabel.</span></div><div class="objective"><span class="check">✓</span><span>Menghitung BEP dalam unit dan rupiah.</span></div><div class="objective"><span class="check">✓</span><span>Menganalisis pengaruh harga, biaya, dan volume penjualan.</span></div><div class="objective"><span class="check">✓</span><span>Menentukan keputusan sederhana agar usaha mencapai laba.</span></div></div></div>
+  <div class="info-card"><h3>Rumus inti yang akan digunakan</h3><div class="formula-chip">BEP (unit) = Biaya Tetap ÷ (Harga Jual − Biaya Variabel/unit)<br>Keuntungan = (Harga − Biaya Variabel) × Jumlah Terjual − Biaya Tetap</div><div class="note">BEP adalah kondisi ketika total pendapatan sama dengan total biaya, sehingga usaha belum memperoleh laba maupun mengalami rugi.</div></div>
+ </div>
+ <div class="completion"><div><strong>Progres pembelajaran</strong><small id="progressCaption">Belum ada tahap yang ditandai selesai.</small></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><button class="btn btn-outline" id="resumeBtn">Lanjutkan →</button></div>
+</section>
+
+<section id="studio" class="page">
+ <div class="section-head"><div><div class="section-kicker">Stage 02 · Explore</div><h2>Masuk ke ruang usaha 3D</h2><div class="subtle">Putar sudut pandang, perbesar tampilan, dan klik objek untuk mempelajari perannya dalam BEP.</div></div><span class="pill">MODE 3D INTERAKTIF</span></div>
+ <div class="workspace">
+  <div class="panel">
+   <div class="panel-head"><div><div class="panel-title">BEPVERSE · Virtual Coffee Shop</div><div class="panel-sub">Ruang simulasi bisnis kedai kopi kecil</div></div><span class="pill">3D EXPLORABLE</span></div>
+   <div class="scene-wrap" id="sceneWrap" aria-label="Visualisasi 3D kedai kopi untuk pembelajaran BEP">
+    <div class="scene-hud"><span class="hud-chip">● 3D SCENE AKTIF</span><span class="hud-chip">GESER UNTUK MEMUTAR · KLIK OBJEK</span></div>
+    <div class="scene-tools"><button type="button" id="zoomOut3D" aria-label="Perkecil tampilan">−</button><button type="button" id="zoomIn3D" aria-label="Perbesar tampilan">+</button></div>
+    <div class="bep3d-stage" id="bep3dStage"><svg class="bep3d-illustration" id="bep3dIllustration" viewBox="0 0 900 540" role="img" aria-label="Ilustrasi isometrik tiga dimensi kedai kopi, mesin kopi, bahan baku, produk, kasir dan indikator titik impas BEP" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <linearGradient id="wallBack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#203e62"/><stop offset="1" stop-color="#10233e"/></linearGradient>
+       <linearGradient id="wallSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a3555"/><stop offset="1" stop-color="#0b1a30"/></linearGradient>
+       <linearGradient id="floorTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#506986"/><stop offset=".55" stop-color="#344e6d"/><stop offset="1" stop-color="#203a58"/></linearGradient>
+       <linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9a704d"/><stop offset="1" stop-color="#62432f"/></linearGradient>
+       <linearGradient id="counterSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#775237"/><stop offset="1" stop-color="#432d22"/></linearGradient>
+       <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d9ad"/><stop offset="1" stop-color="#b98e5d"/></linearGradient>
+       <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#24384e"/><stop offset=".45" stop-color="#a5b6c4"/><stop offset=".75" stop-color="#536b80"/><stop offset="1" stop-color="#172a40"/></linearGradient>
+       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b7d2e5" stop-opacity=".5"/><stop offset=".5" stop-color="#f1f7fb" stop-opacity=".95"/><stop offset="1" stop-color="#83a6c2" stop-opacity=".65"/></linearGradient>
+       <linearGradient id="blueBar" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2d76d1"/><stop offset="1" stop-color="#6eb0ff"/></linearGradient>
+       <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0f8057"/><stop offset="1" stop-color="#53d1a0"/></linearGradient>
+       <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+       <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Soft floor shadow and room architecture -->
+      <ellipse cx="460" cy="430" rx="350" ry="72" fill="#030a15" opacity=".42" filter="url(#shadow)"/>
+      <polygon points="105,300 455,98 820,300 455,510" fill="url(#floorTop)" stroke="#7d9ab7" stroke-opacity=".35" stroke-width="2"/>
+      <polygon points="105,300 455,98 455,30 105,232" fill="url(#wallSide)" stroke="#426080" stroke-width="2"/>
+      <polygon points="455,98 820,300 820,232 455,30" fill="url(#wallBack)" stroke="#496987" stroke-width="2"/>
+      <g opacity=".19" stroke="#a7bfd8" stroke-width="1"><path d="M175 340 525 138M245 380 595 178M315 420 665 218M385 460 735 258M175 260 525 462M245 220 595 422M315 180 665 382M385 140 735 342"/></g>
+      <polygon points="125,291 455,101 800,291 455,490" fill="none" stroke="#c3d5e7" stroke-opacity=".14" stroke-width="3"/>
+      <!-- Back wall sign -->
+      <g>
+       <polygon points="340,105 465,33 600,108 475,181" fill="#07172d" stroke="#e7c27a" stroke-width="3"/>
+       <polygon points="340,105 475,181 475,205 340,128" fill="#09172b"/>
+       <polygon points="475,181 600,108 600,132 475,205" fill="#061225"/>
+       <text x="470" y="111" text-anchor="middle" fill="#f6d896" font-size="23" font-weight="900" letter-spacing="3">BEPVERSE</text>
+       <text x="470" y="139" text-anchor="middle" fill="#c7d8ec" font-size="12" font-weight="700" letter-spacing="4">COFFEE · BUSINESS LAB</text>
+      </g>
+      <!-- Shelving and ingredients at the back -->
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Persediaan bahan baku" data-info-desc="Biji kopi, susu, gula, dan sirup merupakan bahan yang digunakan setiap kali produk dibuat. Total biaya bahan baku akan bertambah mengikuti jumlah gelas yang diproduksi sehingga termasuk biaya variabel." aria-label="Rak persediaan bahan baku">
+       <polygon points="575,216 698,145 778,190 654,262" fill="#d0a16a" stroke="#f0d0a0" stroke-width="2"/>
+       <polygon points="575,216 654,262 654,279 575,233" fill="#805532"/><polygon points="654,262 778,190 778,207 654,279" fill="#5d3e2b"/>
+       <g stroke="#d6e1eb" stroke-width="2"><path d="M608 207 608 164 638 147 638 225" fill="none"/><path d="M660 237 660 194 690 177 690 254" fill="none"/><path d="M714 205 714 166 741 151 741 220" fill="none"/></g>
+       <g><path d="M610 174 638 158 638 203 610 219Z" fill="#b98a4f" stroke="#e8cb95"/><path d="M662 203 690 187 690 232 662 248Z" fill="#84a8c4" stroke="#d7e6f0"/><path d="M714 174 741 159 741 203 714 219Z" fill="#8fb49c" stroke="#d6f0de"/></g>
+       <text x="684" y="286" text-anchor="middle" fill="#f0d69f" font-size="12" font-weight="800">BAHAN BAKU</text>
+      </g>
+      <!-- Coffee shop counter body -->
+      <polygon points="245,303 455,181 676,307 465,430" fill="url(#woodTop)" stroke="#f6dfb8" stroke-width="3"/>
+      <polygon points="245,303 465,430 465,480 245,353" fill="url(#counterFront)" stroke="#d6b48a" stroke-width="2"/>
+      <polygon points="465,430 676,307 676,358 465,480" fill="url(#counterSide)" stroke="#c09a70" stroke-width="2"/>
+      <path d="M270 315 465 427 650 320" fill="none" stroke="#f8e4c2" stroke-width="4" opacity=".7"/>
+      <g opacity=".23" stroke="#f3d7ad" stroke-width="2"><path d="M265 340 454 450M265 352 454 462M482 442 665 336"/></g>
+      <!-- Fixed cost: espresso machine -->
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Mesin kopi — biaya tetap" data-info-desc="Mesin kopi merupakan peralatan/investasi usaha. Biaya penyusutan atau sewa mesin umumnya dimasukkan sebagai biaya tetap dalam periode analisis BEP karena tidak berubah langsung mengikuti jumlah gelas yang dijual." aria-label="Mesin kopi, contoh biaya tetap">
+       <ellipse cx="385" cy="270" rx="72" ry="24" fill="#071326" opacity=".35"/>
+       <polygon points="330,241 391,205 456,243 395,280" fill="#aebdca" stroke="#d9e3ea" stroke-width="2"/>
+       <polygon points="330,241 395,280 395,333 330,294" fill="#43596d" stroke="#9badbc" stroke-width="2"/>
+       <polygon points="395,280 456,243 456,295 395,333" fill="#263c52" stroke="#91a8ba" stroke-width="2"/>
+       <polygon points="344,238 391,211 440,239 394,267" fill="url(#steel)" stroke="#d2e0e9" stroke-width="2"/>
+       <polygon points="345,250 391,277 391,291 345,264" fill="#17283a"/><polygon points="399,280 441,255 441,287 399,311" fill="#334b61"/>
+       <rect x="372" y="248" width="31" height="23" rx="4" fill="#7ab8d4" stroke="#d5f0ff" stroke-width="2" transform="skewY(29)"/>
+       <path d="M356 283 356 300M369 291 369 309" stroke="#d2dde5" stroke-width="4" stroke-linecap="round"/>
+       <path d="M350 302 373 315" stroke="#d1a76d" stroke-width="5" stroke-linecap="round"/>
+       <text x="390" y="350" text-anchor="middle" fill="#e8f0f6" font-size="12" font-weight="800">MESIN KOPI</text>
+      </g>
+      <!-- Fixed cost: cash register -->
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Mesin kasir — fasilitas usaha" data-info-desc="Mesin kasir dan perangkat transaksi adalah fasilitas usaha. Biaya penyusutan atau langganan sistem kasir dapat dimasukkan ke biaya tetap sesuai cara pembebanannya." aria-label="Mesin kasir, contoh fasilitas biaya tetap">
+       <ellipse cx="560" cy="292" rx="48" ry="17" fill="#061225" opacity=".35"/>
+       <polygon points="520,263 557,242 606,270 569,292" fill="#314963" stroke="#8fa8bd" stroke-width="2"/>
+       <polygon points="520,263 569,292 569,327 520,298" fill="#1a2e46" stroke="#647e96" stroke-width="2"/>
+       <polygon points="569,292 606,270 606,305 569,327" fill="#102139" stroke="#536d87" stroke-width="2"/>
+       <polygon points="535,252 559,238 588,255 564,270" fill="#83b6d1" stroke="#d4efff" stroke-width="2"/>
+       <path d="M541 256 564 269" stroke="#effbff" stroke-width="3" opacity=".8"/>
+       <text x="565" y="344" text-anchor="middle" fill="#f3e2c4" font-size="11" font-weight="800">KASIR</text>
+      </g>
+      <!-- Variable cost: cup, coffee beans and pastry -->
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Gelas kopi dan bahan baku — biaya variabel" data-info-desc="Gelas kertas, biji kopi, susu, dan gula digunakan pada setiap pesanan. Biaya per unit berubah mengikuti jumlah produk yang dibuat sehingga termasuk biaya variabel." aria-label="Gelas kopi dan bahan baku">
+       <ellipse cx="286" cy="354" rx="42" ry="14" fill="#071326" opacity=".35"/>
+       <path d="M262 315 310 342 306 391 258 364Z" fill="url(#glass)" stroke="#eff7fc" stroke-width="3"/>
+       <path d="M258 364 306 391 306 401 258 374Z" fill="#b8c4ce" stroke="#e5edf3"/>
+       <path d="M268 321 305 342 302 350 265 329Z" fill="#5b301d"/>
+       <path d="M310 342 Q337 334 332 357 Q328 372 307 368" fill="none" stroke="#f1eee7" stroke-width="7"/>
+      </g>
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Produk siap dijual — pendapatan" data-info-desc="Produk yang terjual menghasilkan pendapatan. Pendapatan dihitung dari harga jual dikalikan jumlah unit yang terjual dan dibandingkan dengan total biaya untuk mengetahui titik impas." aria-label="Produk siap dijual">
+       <ellipse cx="365" cy="382" rx="43" ry="13" fill="#071326" opacity=".35"/>
+       <ellipse cx="365" cy="366" rx="36" ry="17" fill="#c58b4b" stroke="#f2c77e" stroke-width="3"/>
+       <ellipse cx="365" cy="363" rx="23" ry="9" fill="#6c3d23"/>
+       <circle cx="350" cy="360" r="4" fill="#f4d38d"/><circle cx="374" cy="367" r="5" fill="#f4d38d"/>
+      </g>
+      <!-- Simple chairs/stools for spatial depth -->
+      <g opacity=".95"><path d="M225 402 225 445M255 419 255 461M225 402 255 419" stroke="#879fb6" stroke-width="7"/><polygon points="198,395 228,378 265,399 235,418" fill="#c18f51" stroke="#f1ce91" stroke-width="2"/><path d="M195 404 195 438M233 425 233 460" stroke="#7a8ea3" stroke-width="6"/></g>
+      <g opacity=".95"><path d="M710 390 710 432M742 408 742 450" stroke="#879fb6" stroke-width="7"/><polygon points="684,385 714,368 752,390 722,408" fill="#c18f51" stroke="#f1ce91" stroke-width="2"/><path d="M681 394 681 430M721 415 721 452" stroke="#7a8ea3" stroke-width="6"/></g>
+      <!-- BEP and target columns: values will be updated from the simulator -->
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Indikator BEP" data-info-desc="BEP unit adalah jumlah minimum produk yang harus terjual agar total pendapatan sama dengan total biaya. Rumusnya biaya tetap dibagi margin kontribusi per unit." aria-label="Indikator titik impas BEP">
+       <polygon id="bepSvgTop" points="706,317 738,299 772,318 740,337" fill="#76a9ed"/><rect x="706" y="317" width="34" height="110" fill="url(#blueBar)" id="bepSvgBar"/><polygon id="bepSvgSide" points="740,337 772,318 772,408 740,427" fill="#1e5596"/><polygon points="706,427 740,446 772,427 740,408" fill="#17457d"/>
+       <text x="739" y="470" text-anchor="middle" fill="#dceaff" font-size="15" font-weight="900">BEP</text>
+      </g>
+      <g class="svg-hotspot" tabindex="0" role="button" data-info-title="Target penjualan" data-info-desc="Target penjualan dibandingkan dengan nilai BEP. Jika jumlah unit yang ditargetkan berada di atas BEP, usaha berpotensi memperoleh laba." aria-label="Indikator target penjualan">
+       <polygon id="targetSvgTop" points="790,345 821,327 855,346 824,365" fill="#70d3a9"/><rect x="790" y="345" width="34" height="82" fill="url(#greenBar)" id="targetSvgBar"/><polygon id="targetSvgSide" points="824,365 855,346 855,409 824,427" fill="#0a6848"/><polygon points="790,427 824,446 855,427 824,409" fill="#08563c"/>
+       <text x="824" y="470" text-anchor="middle" fill="#d7f8e9" font-size="15" font-weight="900">TARGET</text>
+      </g>
+      <!-- floating cost category labels -->
+      <g><rect x="120" y="177" width="120" height="28" rx="8" fill="#1b5c98" stroke="#8fc4ef"/><text x="180" y="196" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">BIAYA TETAP</text></g>
+      <g><rect x="265" y="447" width="145" height="28" rx="8" fill="#9a671e" stroke="#f0c779"/><text x="337" y="466" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">BIAYA VARIABEL</text></g>
+      <g><rect x="525" y="447" width="120" height="28" rx="8" fill="#11764f" stroke="#80d8b2"/><text x="585" y="466" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">PENDAPATAN</text></g>
+      <text x="455" y="526" text-anchor="middle" fill="#bbcee2" font-size="11" letter-spacing="2">ILUSTRASI ISOMETRIK KEDAI KOPI · MODEL PEMBELAJARAN BEP</text>
+     </svg></div>
+    <div class="scene-caption"><b>Ruang usaha kedai kopi</b><span>Pilih mesin, bahan baku, produk, atau indikator BEP untuk melihat hubungannya dengan biaya dan pendapatan.</span></div>
+    <div class="scene-help">Geser mouse/sentuh untuk memutar · Gunakan +/− untuk zoom · Klik objek untuk detail</div>
+   </div>
+   <div class="scene-bottom"><span>Ruang 3D berbasis CSS 3D lokal; tidak membutuhkan WebGL atau unduhan Three.js.</span><div class="mini-controls"><button class="btn btn-quiet" id="resetCamera">Reset sudut pandang</button><button class="btn btn-quiet" id="markStudio">Tandai selesai ✓</button></div></div>
+  </div>
+  <aside class="panel"><div class="hotspot-card"><div class="section-kicker">Object inspector</div><h3 id="objectTitle">Pilih objek di dalam ruang</h3><p id="objectDesc">Klik mesin kopi, meja kasir, atau produk untuk mengetahui bagaimana objek tersebut berhubungan dengan biaya dan pendapatan bisnis.</p>
+   <div class="hotspot-list"><div class="hotspot-item"><div class="hotspot-icon">▣</div><div><b>Mesin kopi</b><small>Investasi awal · biaya tetap</small></div></div><div class="hotspot-item"><div class="hotspot-icon">◉</div><div><b>Bahan baku</b><small>Kopi, susu, gelas · biaya variabel</small></div></div><div class="hotspot-item"><div class="hotspot-icon">◇</div><div><b>Produk terjual</b><small>Harga jual · pendapatan</small></div></div></div>
+   <div class="disclaimer">Ilustrasi isometrik 3D ini dapat dijelajahi melalui browser desktop maupun ponsel tanpa headset. Mode VR imersif dengan headset WebXR belum diaktifkan pada versi mandiri ini.</div>
+  </div></aside>
+ </div>
+</section>
+
+<section id="simulator" class="page">
+ <div class="section-head"><div><div class="section-kicker">Stage 03 · Decide</div><h2>Laboratorium keputusan BEP</h2><div class="subtle">Ubah parameter usaha. Hasil BEP, laba/rugi, dan grafik akan dihitung secara langsung.</div></div><span class="pill">LIVE BUSINESS SIMULATOR</span></div>
+ <div class="sim-layout">
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">Kendalikan keputusan usaha</div><div class="panel-sub">Geser nilai untuk melihat perubahan hasil bisnis</div></div><span class="pill">MANIPULASI PARAMETER</span></div>
+   <div class="control-panel">
+    <div class="control-row"><div class="control-label"><label for="price">Harga jual per gelas</label><output id="priceVal">Rp 20.000</output></div><input class="range" id="price" type="range" min="10000" max="50000" step="1000" value="20000"><div class="range-ends"><span>Rp10.000</span><span>Rp50.000</span></div></div>
+    <div class="control-row"><div class="control-label"><label for="variable">Biaya variabel per gelas</label><output id="variableVal">Rp 8.000</output></div><input class="range" id="variable" type="range" min="3000" max="25000" step="500" value="8000"><div class="range-ends"><span>Rp3.000</span><span>Rp25.000</span></div></div>
+    <div class="control-row"><div class="control-label"><label for="fixed">Total biaya tetap per bulan</label><output id="fixedVal">Rp 6.000.000</output></div><input class="range" id="fixed" type="range" min="1000000" max="20000000" step="500000" value="6000000"><div class="range-ends"><span>Rp1 jt</span><span>Rp20 jt</span></div></div>
+    <div class="control-row"><div class="control-label"><label for="units">Target penjualan per bulan</label><output id="unitsVal">600 gelas</output></div><input class="range" id="units" type="range" min="100" max="2000" step="50" value="600"><div class="range-ends"><span>100 gelas</span><span>2.000 gelas</span></div></div>
+    <div class="select-row"><button class="choice selected" data-preset="coffee">Kedai kopi</button><button class="choice" data-preset="bakery">Roti</button><button class="choice" data-preset="custom">Contoh awal</button></div>
+   </div>
+   <div class="formula-line">Margin kontribusi/unit = <code id="marginFormula">Rp12.000</code><br>BEP unit = <code id="bepFormula">500 gelas</code> · BEP rupiah = <code id="bepRpFormula">Rp10.000.000</code></div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">Hasil analisis bisnis</div><div class="panel-sub">Hasil dihitung otomatis berdasarkan parameter Anda</div></div><span class="pill">REAL-TIME</span></div>
+   <div class="metric-grid"><div class="metric emphasis"><small>Titik impas (unit)</small><strong id="bepUnits">500</strong><em>gelas per bulan</em></div><div class="metric"><small>Titik impas (rupiah)</small><strong id="bepRevenue">Rp10 jt</strong><em>omzet minimum</em></div><div class="metric" id="profitMetric"><small>Estimasi laba / rugi</small><strong id="profit">Rp1,2 jt</strong><em id="profitStatus">Usaha memperoleh laba</em></div><div class="metric"><small>Margin kontribusi</small><strong id="contribution">60%</strong><em>per rupiah harga jual</em></div></div>
+   <div class="canvas-chart"><canvas id="bepChart" width="720" height="300" aria-label="Grafik pendapatan dan total biaya"></canvas></div>
+   <div class="insight" id="businessInsight"><b>Insight:</b> Target penjualan berada di atas titik impas. Setiap unit yang terjual setelah BEP akan menambah keuntungan sebesar margin kontribusi per unit.</div>
+   <div class="scene-bottom" style="padding:0 17px 15px;border:0"><span>Grafik: pendapatan vs total biaya.</span><button class="btn btn-quiet" id="markSimulator">Tandai selesai ✓</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="genai" class="page">
+ <div class="section-head"><div><div class="section-kicker">Stage 04 · Generate</div><h2>Lab GenAI: pembuat kasus bisnis</h2><div class="subtle">Hasilkan skenario dan soal BEP baru. Skenario yang dibuat dapat langsung dimasukkan ke simulator.</div></div><span class="pill">GENERATIVE AI</span></div>
+ <div class="gen-layout">
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">Pengaturan generator</div><div class="panel-sub">Pilih tingkat kesulitan latihan</div></div></div><div class="gen-controls">
+   <label class="field-label" for="apiKey">Gemini API key (opsional)</label><input class="text-input" id="apiKey" type="password" autocomplete="off" placeholder="Tempel API key dari Google AI Studio"><div class="helper">Kunci hanya dipakai saat tombol generate ditekan dan tidak disimpan oleh aplikasi. Untuk penggunaan produksi, panggilan API sebaiknya melalui backend agar kunci tidak terekspos di browser.</div>
+   <label class="field-label" for="difficulty">Tingkat kesulitan</label><select id="difficulty" class="select-input"><option value="mudah">Mudah · mengenali dan menghitung BEP</option><option value="sedang" selected>Sedang · menganalisis keputusan usaha</option><option value="sulit">Sulit · membandingkan beberapa skenario</option></select>
+   <label class="field-label" for="businessType">Jenis usaha</label><select id="businessType" class="select-input"><option>Kedai kopi</option><option>Usaha roti dan pastry</option><option>Produk fesyen</option><option>Kerajinan UMKM</option><option>Jasa laundry</option></select>
+   <button class="btn btn-blue" id="generateBtn" style="width:100%;margin-top:17px">✳ Buat skenario baru</button>
+   <div class="status" id="genStatus"><span class="status-dot"></span><span>Mode demo lokal aktif. Masukkan API key untuk menghubungkan Gemini dan membuat variasi soal dengan GenAI.</span></div>
+   <div class="disclaimer">Generator lokal tersedia untuk demonstrasi tanpa koneksi API. Untuk membuktikan integrasi GenAI eksternal, masukkan Gemini API key aktif. Koneksi menggunakan Gemini Interactions API.</div>
+  </div></div>
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">Skenario yang dihasilkan</div><div class="panel-sub">Kasus baru untuk dianalisis mahasiswa</div></div><span class="pill" id="generatedMode">DEMO LOKAL</span></div><div class="gen-output" id="genOutput">
+   <div class="generated-tag">Your next business challenge</div><h3 class="scenario-title" id="scenarioTitle">Siapkan keputusan untuk kedai kopi baru</h3><p class="scenario-desc" id="scenarioDesc">Klik “Buat skenario baru” untuk menghasilkan kasus dengan data biaya, harga jual, target penjualan, dan pertanyaan BEP yang berbeda.</p>
+   <div class="scenario-data" id="scenarioData"><span class="data-pill">Biaya tetap<b>Rp6.000.000</b></span><span class="data-pill">Harga jual/unit<b>Rp20.000</b></span><span class="data-pill">Biaya variabel/unit<b>Rp8.000</b></span></div>
+   <div class="question-box"><h4 id="scenarioQuestion">Apa yang harus dihitung terlebih dahulu untuk mengetahui jumlah minimum gelas yang perlu dijual?</h4><div id="scenarioAnswers" class="answers"></div><div id="scenarioFeedback" class="feedback">Pilih jawaban untuk melihat umpan balik dan pembahasan.</div></div>
+   <div class="mini-controls" style="margin-top:15px"><button class="btn btn-outline" id="applyScenario">Gunakan data ini di simulator →</button><button class="btn btn-quiet" id="markGenAI">Tandai selesai ✓</button></div>
+  </div></div>
+ </div>
+</section>
+
+<section id="quiz" class="page">
+ <div class="section-head"><div><div class="section-kicker">Stage 05 · Check your understanding</div><h2>Kuis akhir & hasil belajar</h2><div class="subtle">Jawab lima pertanyaan singkat untuk mengevaluasi pemahaman Anda.</div></div><span class="pill">5 PERTANYAAN</span></div>
+ <div class="quiz-shell"><div class="quiz-intro"><div><h2>Business Break-Even Challenge</h2><p>Gunakan konsep yang telah dipelajari untuk mengambil keputusan bisnis yang tepat. Hasil dapat dilihat setelah semua soal dijawab.</p></div><div class="pill" style="background:#263f67;color:#f2ca76">ESTIMASI 3 MENIT</div></div>
+  <div class="panel quiz-card" id="quizCard"><div class="quiz-top"><span id="questionCounter">PERTANYAAN 1 DARI 5</span><span id="quizProgressText">0% TERJAWAB</span></div><div class="quiz-question" id="quizQuestion">Apa yang dimaksud dengan Break-Even Point (BEP)?</div><div class="quiz-options" id="quizOptions"></div><div class="quiz-actions"><button class="btn btn-quiet" id="prevQuestion" disabled>← Sebelumnya</button><button class="btn btn-blue" id="nextQuestion">Selanjutnya →</button></div></div>
+  <div class="panel result-card" id="resultCard" style="display:none;margin-top:15px"><div class="score-ring"><strong id="scoreValue">0/5</strong></div><h3 id="scoreTitle">Hasil pembelajaran</h3><p id="scoreText">Ringkasan hasil akan ditampilkan di sini.</p><div class="rubric"><div><b>90–100%</b><small>Sangat baik · siap menerapkan</small></div><div><b>70–89%</b><small>Baik · perkuat latihan</small></div><div><b>Di bawah 70%</b><small>Perlu penguatan konsep</small></div></div><div style="margin-top:18px"><button class="btn btn-blue" id="retryQuiz">Ulangi kuis</button></div></div>
+ </div>
+ <div class="completion"><div><strong>Tahap terakhir: refleksi</strong><small>Pastikan semua tahap pembelajaran sudah dipelajari.</small></div><button class="btn btn-outline" id="markQuiz">Tandai selesai ✓</button></div>
+</section>
+</main>
+<div class="footer">BEPVERSE · Prototype media pembelajaran interaktif · S1 Manajemen Bisnis Internasional</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Core learning state and calculator
+const $=id=>document.getElementById(id);
+const pages=['home','studio','simulator','genai','quiz'];
+let completed=new Set();let activePage='home';let currentScenario={name:'Kedai kopi',business:'Kedai kopi',fixedCost:6000000,unitPrice:20000,variableCost:8000,targetUnits:600,scenario:'Sebuah kedai kopi ingin mengetahui berapa gelas kopi yang harus dijual agar tidak mengalami kerugian.',question:'Berapa jumlah minimum gelas yang harus dijual agar kedai kopi mencapai titik impas?',choices:['300 gelas','400 gelas','500 gelas','600 gelas'],correctIndex:2,explanation:'BEP = Biaya Tetap ÷ (Harga Jual − Biaya Variabel) = 6.000.000 ÷ (20.000 − 8.000) = 500 gelas.'};
+let scenarioAnswered=false;let quizIndex=0;let quizAnswers=Array(5).fill(null);let apiKeyValue='';
+function money(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')}
+function compact(n){if(!Number.isFinite(n))return '—';if(Math.abs(n)>=1e9)return 'Rp'+(n/1e9).toFixed(1).replace('.',',')+' M';if(Math.abs(n)>=1e6)return 'Rp'+(n/1e6).toFixed(1).replace('.',',')+' jt';if(Math.abs(n)>=1e3)return 'Rp'+Math.round(n/1000).toLocaleString('id-ID')+' rb';return money(n)}
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+function navigate(page){activePage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='simulator')drawChart();if(page==='quiz')renderQuiz()}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+$('startLearning').onclick=()=>{navigate('studio')};$('goStudio').onclick=()=>navigate('studio');$('resumeBtn').onclick=()=>navigate('studio');
+function markDone(name){completed.add(name);const pct=Math.round(completed.size/4*100);$('progressFill').style.width=pct+'%';$('topProgress').textContent=pct+'%';$('progressCaption').textContent=completed.size+' dari 4 tahap inti ditandai selesai.';toast('Tahap pembelajaran ditandai selesai.');}
+$('markStudio').onclick=()=>markDone('studio');$('markSimulator').onclick=()=>markDone('simulator');$('markGenAI').onclick=()=>markDone('genai');$('markQuiz').onclick=()=>{markDone('quiz');};
+$('resetCamera').onclick=()=>window.resetBepCamera&&window.resetBepCamera();
+const controlIds=['price','variable','fixed','units'];
+const presets={coffee:{price:20000,variable:8000,fixed:6000000,units:600},bakery:{price:15000,variable:6000,fixed:4500000,units:700},custom:{price:25000,variable:10000,fixed:8000000,units:500}};
+function setInputs(o){$('price').value=o.price;$('variable').value=o.variable;$('fixed').value=o.fixed;$('units').value=o.units;updateSimulation()}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');setInputs(presets[b.dataset.preset]);}));
+controlIds.forEach(id=>$(id).addEventListener('input',updateSimulation));
+function calculate(){const p=+$('price').value,v=+$('variable').value,f=+$('fixed').value,q=+$('units').value;const m=p-v;const bep=m>0?f/m:Infinity;const revenue=bep*p;const profit=m*q-f;return{p,v,f,q,m,bep,revenue,profit,margin:p>0?m/p:0}}
+function updateSimulation(){const c=calculate();$('priceVal').textContent=money(c.p);$('variableVal').textContent=money(c.v);$('fixedVal').textContent=money(c.f);$('unitsVal').textContent=c.q.toLocaleString('id-ID')+' gelas';$('marginFormula').textContent=money(c.m);$('bepFormula').textContent=Number.isFinite(c.bep)?Math.ceil(c.bep).toLocaleString('id-ID')+' gelas':'Tidak tercapai';$('bepRpFormula').textContent=Number.isFinite(c.revenue)?money(c.revenue):'—';$('bepUnits').textContent=Number.isFinite(c.bep)?Math.ceil(c.bep).toLocaleString('id-ID'):'—';$('bepRevenue').textContent=Number.isFinite(c.revenue)?compact(c.revenue):'—';$('profit').textContent=compact(c.profit);$('contribution').textContent=(c.margin*100).toFixed(1).replace('.',',')+'%';const pm=$('profitMetric');pm.classList.toggle('good',c.profit>=0);pm.classList.toggle('bad',c.profit<0);$('profitStatus').textContent=c.profit>=0?'Usaha memperoleh laba':'Usaha mengalami rugi';let insight='';if(c.m<=0){insight='Harga jual harus lebih besar daripada biaya variabel per unit. Saat ini setiap produk belum memberikan margin kontribusi.'}else if(c.profit>=0){insight=`Target penjualan ${c.q.toLocaleString('id-ID')} unit berada di atas titik impas ${Math.ceil(c.bep).toLocaleString('id-ID')} unit. Estimasi usaha menghasilkan laba ${money(c.profit)}.`}else{insight=`Target penjualan masih di bawah titik impas. Tambahan penjualan atau perbaikan margin kontribusi diperlukan agar usaha tidak merugi.`}$('businessInsight').innerHTML='<b>Insight:</b> '+insight;drawChart();window.updateBepScene&&window.updateBepScene(c);}
+function drawChart(){const canvas=$('bepChart');if(!canvas)return;const ctx=canvas.getContext('2d');const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);const c=calculate();const pad={l:62,r:20,t:18,b:42};const maxQ=Math.max(1000,Math.ceil((Number.isFinite(c.bep)?c.bep:1000)*1.35/100)*100,c.q*1.2);const maxY=Math.max(c.f+c.p*maxQ,c.p*maxQ)*1.08;const x=q=>pad.l+(W-pad.l-pad.r)*q/maxQ;const y=v=>H-pad.b-(H-pad.t-pad.b)*v/maxY;ctx.strokeStyle='#e9eef5';ctx.lineWidth=1;ctx.fillStyle='#77869b';ctx.font='11px Arial';for(let i=0;i<=4;i++){let val=maxY*i/4;let yy=y(val);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(W-pad.r,yy);ctx.stroke();ctx.fillText(Math.round(val/1e6)+' jt',8,yy+4)}for(let i=0;i<=4;i++){let val=maxQ*i/4;let xx=x(val);ctx.fillText(Math.round(val),xx-9,H-15)}ctx.fillStyle='#718096';ctx.fillText('Jumlah terjual (gelas)',W/2-55,H-2);ctx.save();ctx.translate(14,H/2+45);ctx.rotate(-Math.PI/2);ctx.fillText('Nilai (Rp)',0,0);ctx.restore();function line(color,fn){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;for(let i=0;i<=60;i++){let q=maxQ*i/60;let xx=x(q),yy=y(fn(q));i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke()}line('#3f78d8',q=>c.p*q);line('#e0a343',q=>c.f+c.v*q);ctx.setLineDash([6,5]);ctx.strokeStyle='#1a986c';ctx.lineWidth=1.7;if(Number.isFinite(c.bep)){ctx.beginPath();ctx.moveTo(x(c.bep),pad.t);ctx.lineTo(x(c.bep),H-pad.b);ctx.stroke()}ctx.setLineDash([]);ctx.fillStyle='#3f78d8';ctx.fillRect(W-235,16,10,3);ctx.fillStyle='#68768b';ctx.fillText('Pendapatan',W-220,21);ctx.fillStyle='#e0a343';ctx.fillRect(W-126,16,10,3);ctx.fillStyle='#68768b';ctx.fillText('Total biaya',W-111,21);ctx.fillStyle='#1a986c';ctx.fillRect(W-235,35,10,3);ctx.fillStyle='#68768b';ctx.fillText('Titik BEP',W-220,40);}
+updateSimulation();
+
+// GenAI case creator: true Gemini connection when a key is supplied; otherwise a transparent local demo generator.
+const demoCases=[
+ {name:'Kedai kopi sudut kampus',business:'Kedai kopi',fixedCost:7200000,unitPrice:24000,variableCost:9000,targetUnits:650,scenario:'Kedai kopi dekat kampus memiliki biaya sewa, listrik, dan gaji tetap. Pemilik ingin menetapkan target penjualan bulanan yang realistis.',question:'Berapakah BEP unit kedai kopi tersebut?',choices:['400 gelas','480 gelas','520 gelas','600 gelas'],correctIndex:1,explanation:'BEP = 7.200.000 ÷ (24.000 − 9.000) = 480 gelas.'},
+ {name:'Roti pagi',business:'Usaha roti dan pastry',fixedCost:5400000,unitPrice:18000,variableCost:7500,targetUnits:600,scenario:'Usaha roti rumahan menambah kapasitas produksi. Pemilik ingin mengetahui jumlah roti yang perlu terjual untuk menutup biaya bulanan.',question:'Berapa jumlah roti yang harus terjual agar mencapai BEP?',choices:['400 roti','500 roti','515 roti','600 roti'],correctIndex:2,explanation:'BEP = 5.400.000 ÷ (18.000 − 7.500) = 514,29, sehingga minimal 515 roti.'},
+ {name:'Kaos identitas kampus',business:'Produk fesyen',fixedCost:9000000,unitPrice:85000,variableCost:45000,targetUnits:260,scenario:'Sebuah usaha fesyen memproduksi kaos identitas kampus. Biaya sewa tempat dan penyusutan mesin dihitung sebagai biaya tetap.',question:'Berapa minimal kaos yang harus dijual untuk menutup biaya tetap?',choices:['180 kaos','200 kaos','225 kaos','250 kaos'],correctIndex:2,explanation:'BEP = 9.000.000 ÷ (85.000 − 45.000) = 225 kaos.'},
+ {name:'Laundry express',business:'Jasa laundry',fixedCost:4800000,unitPrice:12000,variableCost:4000,targetUnits:700,scenario:'Laundry express menghitung biaya sewa, gaji, deterjen, dan listrik. Pemilik akan mengevaluasi target jumlah transaksi per bulan.',question:'Berapa transaksi minimum untuk mencapai titik impas?',choices:['400 transaksi','500 transaksi','600 transaksi','700 transaksi'],correctIndex:2,explanation:'BEP = 4.800.000 ÷ (12.000 − 4.000) = 600 transaksi.'}
+];let demoCounter=0;
+function renderScenario(s,mode){currentScenario=s;scenarioAnswered=false;$('generatedMode').textContent=mode;$('scenarioTitle').textContent=s.name;$('scenarioDesc').textContent=s.scenario;$('scenarioData').innerHTML=`<span class="data-pill">Biaya tetap<b>${money(s.fixedCost)}</b></span><span class="data-pill">Harga jual/unit<b>${money(s.unitPrice)}</b></span><span class="data-pill">Biaya variabel/unit<b>${money(s.variableCost)}</b></span><span class="data-pill">Target penjualan<b>${s.targetUnits.toLocaleString('id-ID')} unit</b></span>`;$('scenarioQuestion').textContent=s.question;$('scenarioFeedback').className='feedback';$('scenarioFeedback').textContent='Pilih jawaban untuk melihat umpan balik dan pembahasan.';$('scenarioAnswers').innerHTML='';s.choices.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer-btn';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.onclick=()=>{if(scenarioAnswered)return;scenarioAnswered=true;const correct=i===s.correctIndex;b.classList.add(correct?'correct':'incorrect');if(!correct)$('scenarioAnswers').children[s.correctIndex].classList.add('correct');$('scenarioFeedback').className='feedback '+(correct?'good':'nope');$('scenarioFeedback').textContent=(correct?'Tepat! ':'Belum tepat. ')+(s.explanation||'Periksa kembali rumus BEP.');};$('scenarioAnswers').appendChild(b);});}
+function setGenStatus(text,connected=false){$('genStatus').classList.toggle('connected',connected);$('genStatus').innerHTML=`<span class="status-dot"></span><span>${text}</span>`}
+function generateFallback(){const d=demoCases[demoCounter%demoCases.length];demoCounter++;return JSON.parse(JSON.stringify(d));}
+async function generateWithGemini(key,difficulty,business){const prompt=`Bertindaklah sebagai perancang asesmen Matematika Bisnis untuk mahasiswa semester awal. Buat SATU skenario pembelajaran Break-Even Point (BEP) yang benar-benar baru dalam bahasa Indonesia. Jenis usaha: ${business}. Kesulitan: ${difficulty}. Balas HANYA objek JSON valid tanpa markdown dengan properti: name (string, judul singkat), business (string), fixedCost (integer rupiah), unitPrice (integer rupiah per unit), variableCost (integer rupiah per unit), targetUnits (integer unit), scenario (string, konteks 2-3 kalimat), question (string), choices (array tepat 4 string), correctIndex (integer 0 sampai 3), explanation (string dengan langkah hitung). Pastikan fixedCost 1000000–20000000, unitPrice 10000–50000, variableCost 3000–25000, targetUnits 100–2000, unitPrice lebih besar dari variableCost, semua angka masuk akal, dan jawaban benar secara matematis. BEP unit = fixedCost / (unitPrice - variableCost), pembulatan ke atas untuk jumlah unit. Pilihan jawaban harus memuat angka BEP yang tepat (dengan pembulatan ke atas). Untuk kesulitan sedang/sulit, sertakan konteks keputusan bisnis, namun pertanyaan utama tetap dapat dihitung. Jangan menyertakan koma pemisah ribuan pada nilai numerik JSON.`;
+ const res=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model:'gemini-3.8-flash',input:prompt})});if(!res.ok){const t=await res.text();throw new Error('Gemini API '+res.status+': '+t.slice(0,230));}const data=await res.json();let out='';if(data.output_text)out=data.output_text;else if(data.steps){for(const step of data.steps){if(step.type==='model_output'&&Array.isArray(step.content)){out+=step.content.filter(c=>c.type==='text').map(c=>c.text).join('\n')}}}if(!out)throw new Error('Respons AI tidak berisi teks.');let cleaned=out.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');let parsed;try{parsed=JSON.parse(cleaned)}catch(e){const a=cleaned.indexOf('{'),b=cleaned.lastIndexOf('}');if(a<0||b<a)throw new Error('AI belum menghasilkan JSON terstruktur. Coba generate lagi.');parsed=JSON.parse(cleaned.slice(a,b+1));}
+ const required=['name','business','fixedCost','unitPrice','variableCost','targetUnits','scenario','question','choices','correctIndex','explanation'];for(const k of required){if(parsed[k]===undefined)throw new Error('Data AI tidak lengkap: '+k)}if(!(parsed.unitPrice>parsed.variableCost)||parsed.fixedCost<1000000||parsed.fixedCost>20000000||parsed.unitPrice<10000||parsed.unitPrice>50000||parsed.variableCost<3000||parsed.variableCost>25000||parsed.targetUnits<100||parsed.targetUnits>2000||!Array.isArray(parsed.choices)||parsed.choices.length!==4||parsed.correctIndex<0||parsed.correctIndex>3)throw new Error('Format skenario AI tidak valid. Coba generate lagi.');return parsed;}
+$('generateBtn').onclick=async()=>{const key=$('apiKey').value.trim(),difficulty=$('difficulty').value,business=$('businessType').value;const btn=$('generateBtn');btn.disabled=true;btn.textContent='Membuat skenario…';try{if(key){const s=await generateWithGemini(key,difficulty,business);renderScenario(s,'GEMINI GENAI');setGenStatus('Terhubung ke Gemini. Skenario baru berhasil dibuat oleh model generatif.',true);toast('Skenario GenAI berhasil dibuat.')}else{const s=generateFallback();if(business!=='Kedai kopi'&&business!=='Usaha roti dan pastry'&&business!=='Produk fesyen'&&business!=='Jasa laundry')s.business=business;renderScenario(s,'DEMO LOKAL');setGenStatus('Mode demo lokal: variasi kasus dibuat dari bank skenario prototipe. Masukkan API key untuk menggunakan model Gemini.',false);toast('Skenario demo baru dibuat.')}}catch(err){setGenStatus('Koneksi GenAI gagal: '+err.message+' · Periksa API key dan koneksi internet.',false);toast('GenAI gagal terhubung.');}finally{btn.disabled=false;btn.textContent='✳ Buat skenario baru';}};
+$('applyScenario').onclick=()=>{const s=currentScenario;setInputs({price:s.unitPrice,variable:s.variableCost,fixed:s.fixedCost,units:s.targetUnits});document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('selected'));navigate('simulator');toast('Data skenario diterapkan ke simulator.');};
+renderScenario(currentScenario,'DEMO LOKAL');
+
+// Final knowledge check
+const quiz=[
+ {q:'Apa yang dimaksud dengan Break-Even Point (BEP)?',a:['Kondisi ketika pendapatan sama dengan total biaya','Kondisi ketika biaya variabel lebih tinggi dari harga jual','Jumlah penjualan yang menghasilkan laba maksimum','Kondisi ketika semua biaya menjadi nol'],c:0,e:'BEP adalah kondisi ketika total pendapatan sama dengan total biaya sehingga laba = 0.'},
+ {q:'Manakah contoh biaya tetap dalam usaha kedai kopi?',a:['Biji kopi untuk setiap gelas','Gula dan susu yang digunakan','Sewa tempat bulanan','Gelas kertas per pesanan'],c:2,e:'Sewa tempat biasanya dibayar per periode dan tidak berubah langsung mengikuti jumlah gelas yang diproduksi.'},
+ {q:'Harga jual produk Rp25.000 dan biaya variabel Rp10.000 per unit. Berapa margin kontribusi per unit?',a:['Rp10.000','Rp15.000','Rp25.000','Rp35.000'],c:1,e:'Margin kontribusi = harga jual − biaya variabel = Rp25.000 − Rp10.000 = Rp15.000.'},
+ {q:'Biaya tetap Rp6.000.000, harga jual Rp20.000, dan biaya variabel Rp8.000 per unit. Berapa BEP unit?',a:['300 unit','400 unit','500 unit','600 unit'],c:2,e:'BEP = Rp6.000.000 ÷ (Rp20.000 − Rp8.000) = 500 unit.'},
+ {q:'Jika target penjualan berada di bawah jumlah BEP, kondisi usaha adalah…',a:['Pasti memperoleh laba','Berada pada laba maksimum','Mengalami kerugian','Tidak memiliki biaya tetap'],c:2,e:'Penjualan di bawah BEP berarti pendapatan belum cukup menutup seluruh biaya, sehingga usaha mengalami rugi.'}
+];
+function renderQuiz(){const q=quiz[quizIndex];$('questionCounter').textContent=`PERTANYAAN ${quizIndex+1} DARI ${quiz.length}`;$('quizProgressText').textContent=`${quizAnswers.filter(x=>x!==null).length*20}% TERJAWAB`;$('quizQuestion').textContent=q.q;$('quizOptions').innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='quiz-option'+(quizAnswers[quizIndex]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{quizAnswers[quizIndex]=i;renderQuiz();};$('quizOptions').appendChild(b);});$('prevQuestion').disabled=quizIndex===0;$('nextQuestion').textContent=quizIndex===quiz.length-1?'Lihat hasil':'Selanjutnya →';$('nextQuestion').disabled=quizAnswers[quizIndex]===null;}
+$('prevQuestion').onclick=()=>{if(quizIndex>0){quizIndex--;renderQuiz()}};$('nextQuestion').onclick=()=>{if(quizAnswers[quizIndex]===null)return;if(quizIndex<quiz.length-1){quizIndex++;renderQuiz()}else showResults()};
+function showResults(){let score=0;quiz.forEach((q,i)=>{if(quizAnswers[i]===q.c)score++});const pct=score/quiz.length*100;$('quizCard').style.display='none';$('resultCard').style.display='block';$('scoreValue').textContent=score+'/5';$('scoreTitle').textContent=pct>=90?'Luar biasa!':pct>=70?'Pemahaman Anda baik':'Ayo perkuat kembali konsep BEP';$('scoreText').textContent=`Anda menjawab benar ${score} dari 5 pertanyaan (${pct}%). `+(pct>=90?'Anda siap menerapkan konsep BEP pada kasus bisnis sederhana.':pct>=70?'Pelajari kembali satu atau dua konsep yang masih belum tepat.':'Ulangi bagian konsep, simulator, dan latihan sebelum mencoba kuis lagi.');}
+$('retryQuiz').onclick=()=>{quizAnswers=Array(5).fill(null);quizIndex=0;$('quizCard').style.display='block';$('resultCard').style.display='none';renderQuiz()};renderQuiz();
+</script>
+<script>
+// Self-contained interactive isometric 3D illustration: no WebGL, Three.js, or external CDN required.
+(function(){
+ const stage=document.getElementById('bep3dStage');
+ const illustration=document.getElementById('bep3dIllustration');
+ if(!stage||!illustration)return;
+ const title=document.getElementById('objectTitle'),desc=document.getElementById('objectDesc');
+ function inspect(el){
+   if(!el||!el.dataset.infoTitle)return;
+   illustration.querySelectorAll('.svg-hotspot.selected').forEach(x=>x.classList.remove('selected'));
+   el.classList.add('selected');
+   title.textContent=el.dataset.infoTitle;
+   desc.textContent=el.dataset.infoDesc;
+ }
+ illustration.addEventListener('click',e=>{const item=e.target.closest('.svg-hotspot');if(item&&!dragged)inspect(item);});
+ illustration.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('svg-hotspot')){e.preventDefault();inspect(e.target);}});
+ let down=null,dragged=false,turn=0,tilt=0,zoom=1;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function apply(){illustration.style.setProperty('--turn',turn+'deg');illustration.style.setProperty('--tilt',tilt+'deg');illustration.style.setProperty('--zoom',zoom);}
+ stage.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,turn,tilt};dragged=false;});
+ stage.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>5)dragged=true;turn=clamp(down.turn+dx*.10,-13,13);tilt=clamp(down.tilt-dy*.08,-8,8);apply();});
+ stage.addEventListener('pointerup',()=>{down=null;setTimeout(()=>{dragged=false;},90);});stage.addEventListener('pointercancel',()=>{down=null;});
+ stage.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom+(e.deltaY<0?.04:-.04),.82,1.25);apply();},{passive:false});
+ document.getElementById('zoomIn3D').addEventListener('click',()=>{zoom=clamp(zoom+.08,.82,1.25);apply();});
+ document.getElementById('zoomOut3D').addEventListener('click',()=>{zoom=clamp(zoom-.08,.82,1.25);apply();});
+ window.resetBepCamera=()=>{turn=0;tilt=0;zoom=1;apply();};
+ // The bar heights reflect the simulator's BEP units and target sales.
+ window.updateBepScene=c=>{
+   const bep=Number.isFinite(c.bep)?c.bep:500,q=Number.isFinite(c.q)?c.q:600;
+   const bh=clamp(50+Math.min(120,bep/18),50,170),qh=clamp(50+Math.min(120,q/18),50,170);
+   const bb=document.getElementById('bepSvgBar'),tb=document.getElementById('targetSvgBar');
+   const bt=document.getElementById('bepSvgTop'),bs=document.getElementById('bepSvgSide');
+   const tt=document.getElementById('targetSvgTop'),ts=document.getElementById('targetSvgSide');
+   const by=427-bh,ty=427-qh;
+   if(bb){bb.setAttribute('height',bh);bb.setAttribute('y',by);}
+   if(bt)bt.setAttribute('points',`706,${by} 738,${by-18} 772,${by+1} 740,${by+20}`);
+   if(bs)bs.setAttribute('points',`740,${by+20} 772,${by+1} 772,408 740,427`);
+   if(tb){tb.setAttribute('height',qh);tb.setAttribute('y',ty);}
+   if(tt)tt.setAttribute('points',`790,${ty} 821,${ty-18} 855,${ty+1} 824,${ty+20}`);
+   if(ts)ts.setAttribute('points',`824,${ty+20} 855,${ty+1} 855,409 824,427`);
+ };
+ // Support keyboard users and make hotspots discoverable.
+ illustration.querySelectorAll('.svg-hotspot').forEach(el=>{el.setAttribute('tabindex','0');el.setAttribute('role','button');});
+ window.updateBepScene({bep:500,q:600});apply();
+ title.textContent='Ruang kedai kopi 3D siap dijelajahi';
+ desc.textContent='Klik mesin kopi, kasir, persediaan bahan baku, produk, atau indikator BEP pada ilustrasi isometrik untuk melihat hubungannya dengan biaya dan pendapatan.';
+})();
+</script>
+</body>
+</html>
